@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Правила тестирования MedTest</title>
+<meta name="claude:search" content="Сайт-памятка для медицинских и фармацевтических работников о тестировании ЦНОК в системе MedTest. Показывает этапы, правила, запреты, апелляцию, шкалу баллов, оплату и контакты. Есть пять видеоинструкций и список проверки перед тестом, где можно ставить галочки. Светлая минималистичная страница с рисунком рабочего места. Инструкция, правила аттестации, FAQ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b1f27;--soft:#5a6170;--tint:#f5f6f8;--line:#dfe2e8;--blue:#1b3a8a;--link:#1b3a8a;--red:#c9201c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:.7em}h3{font-size:20px;line-height:1.25;margin-bottom:.35em}
+a{color:var(--link)}:focus-visible{outline:3px solid #ffb84d;outline-offset:3px}
+.tint{background:var(--tint)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,5vw,64px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .in{display:flex;gap:22px;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;line-height:52px;flex:none}nav a:hover{text-decoration:underline}
+nav a.logo{color:var(--blue);font-weight:800;font-size:19px;flex:none}
+header{padding-block:clamp(28px,4vw,56px) 0}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(33px,4.6vw,52px)}
+header p{margin:18px 0 26px;font-size:18px;color:var(--soft);max-width:44ch}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;padding:12px 22px;border-radius:6px;text-decoration:none}
+.adr{margin:16px 0 24px;color:var(--soft);font-size:16px}.adr b{color:var(--ink);user-select:all}.adr button{font:600 15px "Golos Text",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid #b6bcc8;border-radius:6px;min-height:44px;padding:0 14px;margin:6px 0 0;display:block;cursor:pointer}
+header svg{display:block;width:100%;height:auto}
+.nums{padding:0 max(5vw,16px) 36px}
+.nums ul{border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nums strong{display:block;font-size:clamp(27px,3.5vw,42px);font-weight:800;line-height:1.1;white-space:nowrap}.nums li{color:var(--soft);font-size:16px}.nums strong{color:var(--ink)}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr)}.nums ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav aria-label="Разделы"><div class="in"><a class="logo" href="#top" aria-label="ЦНОК, в начало сайта">ЦНОК</a><a href="#path">Этапы</a><a href="#video">Видео</a><a href="#check">Перед тестом</a><a href="#rules">Правила</a><a href="#fail">Сбой</a><a href="#appeal">Апелляция</a><a href="#score">Баллы</a><a href="#pay">Оплата</a><a href="#contacts">Контакты</a></div></nav>
+<header><div class="in">
+<div><h1>Как пройти тестирование в MedTest</h1>
+<p>Порядок и правила для врачей, медсестёр, фармацевтов и других медицинских работников. Прочитайте до начала: за нарушение правил результат могут аннулировать.</p>
+<a class="btn" href="https://medtest.med.kg" target="_blank" rel="noopener">Перейти в MedTest</a>
+<div class="adr">Не открывается? Введите в браузере <b>medtest.med.kg</b> <button type="button" id="copy">Скопировать адрес</button></div></div>
+<svg viewBox="0 0 600 440" role="img" aria-label="Рабочее место для теста: ноутбук с вопросом на экране, камера, зарядка и паспорт на столе">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe5f0"/><stop offset="1" stop-color="#f8f9fb"/></linearGradient></defs>
+<rect x="30" y="20" width="540" height="420" rx="14" fill="#eef0f4"/>
+<rect x="58" y="44" width="128" height="164" fill="#c3c9d6"/><rect x="66" y="52" width="112" height="148" fill="url(#w)"/>
+<path d="M66 178q28-34 54-12t58-20v54H66z" fill="#cbd4e6"/><path d="M118 52h7v148h-7zM66 118h112v6H66z" fill="#c3c9d6"/>
+<path d="M186 208l130 162H140L58 208z" fill="#fff" opacity=".07"/>
+<rect x="30" y="362" width="540" height="78" fill="#dde1e8"/><rect x="30" y="362" width="540" height="9" fill="#f7f8fa"/>
+<path d="M150 392h330l26 14H176z" fill="#c6ccd7"/>
+<rect x="160" y="126" width="304" height="212" rx="12" fill="#2a3040"/><rect x="172" y="142" width="280" height="184" rx="3" fill="#fff"/>
+<circle cx="312" cy="134" r="4" fill="#ff5a4f"/>
+<path d="M136 338h352l22 38q2 10-10 10H124q-12 0-10-10z" fill="#cdd3dd"/><path d="M118 374h388q2 12-10 12H128q-12 0-10-12z" fill="#a5adbb"/><path d="M168 346h288l8 16H160z" fill="#9aa3b3"/><path d="M278 366h68l3 7h-74z" fill="#b9c0cc"/>
+<rect x="172" y="142" width="280" height="30" fill="#1b3a8a"/>
+<g font-family="Golos Text,system-ui,sans-serif"><text x="184" y="162" font-size="14" font-weight="600" fill="#fff">Вопрос 1 из 100</text><text x="440" y="162" font-size="14" font-weight="600" fill="#fff" text-anchor="end">120:00</text></g>
+<path d="M186 190h220M186 204h160" stroke="#1b1f27" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="#9aa3b3" stroke-width="2.5"><circle cx="194" cy="230" r="7"/><circle cx="194" cy="278" r="7"/><circle cx="194" cy="302" r="7"/></g>
+<rect x="182" y="241" width="250" height="25" rx="5" fill="#e8ecf6"/><circle cx="194" cy="254" r="7" fill="#1b3a8a"/><circle cx="194" cy="254" r="2.6" fill="#fff"/>
+<path d="M212 230h150M212 254h180M212 278h120M212 302h164" stroke="#b9c0cd" stroke-width="5" stroke-linecap="round"/>
+<path d="M508 366q34 4 34-30V268" fill="none" stroke="#2a3040" stroke-width="5"/><rect x="524" y="236" width="36" height="36" rx="6" fill="#fff"/><path d="M534 246v8M550 246v8" stroke="#2a3040" stroke-width="4"/>
+<g transform="rotate(-7 80 392)"><rect x="50" y="366" width="66" height="50" rx="4" fill="#9d1a17"/><rect x="48" y="362" width="66" height="50" rx="4" fill="#c9201c"/><circle cx="81" cy="382" r="9" fill="none" stroke="#ffffff" stroke-width="2.5"/><path d="M66 400h30" stroke="#ffffff" stroke-width="3"/></g>
+<g font-family="Golos Text,system-ui,sans-serif" font-size="16" font-weight="600" fill="#1b1f27"><text x="312" y="72" text-anchor="middle">Камера видит лицо</text><text x="556" y="222" text-anchor="end">Зарядка</text><text x="46" y="348">Паспорт</text></g>
+<path d="M312 82v42" stroke="#1b1f27" stroke-width="2"/>
+</svg></div></header>
+<div class="nums"><ul class="in"><li><strong>100</strong>вопросов по вашей специальности</li><li><strong>120 минут</strong>на основной тест</li><li><strong>1 попытка</strong>на основной тест</li><li><strong>9:00–18:00</strong>время, когда можно начать</li></ul></div>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;counter-reset:s}
+.path li{counter-increment:s;position:relative;padding-top:62px}
+.path li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center;z-index:1;border:2px solid var(--blue)}
+.path li:not(:last-child)::after{content:"";position:absolute;top:21px;left:44px;right:-24px;height:3px;background:var(--line)}
+.path p{font-size:16px;color:var(--soft)}
+@media(max-width:900px){.path{grid-template-columns:minmax(0,1fr)}.path li{padding:8px 0 28px 64px}.path li:not(:last-child)::after{top:44px;bottom:0;left:21px;right:auto;width:3px;height:auto}}
+</style>
+<section id="path"><div class="in"><h2>Пять шагов: от документов до сертификата</h2><ol class="path">
+<li><h3>Подайте документы</h3><p>В ассоциацию по вашей специальности. С высшим образованием — секретарю ассоциации, со средним — куратору.</p></li>
+<li><h3>Оплатите</h3><p>По QR-коду в личном кабинете, накануне основного теста до 16:00. Без оплаты тест не назначат.</p></li>
+<li><h3>Пройдите пробный тест</h3><p>За день до основного. На результат аттестации он не влияет.</p></li>
+<li><h3>Сдайте основной тест</h3><p>Онлайн или в зале ЦНОК в Бишкеке. Тест появится в разделе «Назначенные тесты».</p></li>
+<li><h3>Получите результат</h3><p>Сначала он «на проверке», потом окончательный. ЦНОК передаёт протокол ассоциации, она — документы в Минздрав и помогает получить сертификат.</p></li>
+</ol></div></section>
+
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 28px}
+.vs video,.vs .f{display:block;width:100%;aspect-ratio:16/9;background:#12151c;border:1px solid var(--line);border-radius:8px;object-fit:contain}.vs h3{margin-top:12px}.vs p{font-size:16px;color:var(--soft)}
+</style>
+<section id="trial" class="tint"><div class="in"><h2>Сначала пробный тест, на следующий день основной</h2><div class="two">
+<div><h3>Пробный</h3><p>Нужен, чтобы проверить камеру и понять, как работать с сайтом. <strong>20 вопросов, 30 минут</strong>, одна попытка. Проходит с 9:00 до 18:00, на результат не влияет.</p></div>
+<div><h3>Основной</h3><p><strong>100 вопросов, 120 минут</strong>, одна попытка. По нему считают баллы. Начать можно до 18:00: даже если вы зашли в 17:50, у вас будут все 120 минут.</p></div></div></div></section>
+<section id="video"><div class="in"><h2>Посмотрите короткие видео</h2><div class="vs"><div><video controls preload="none" playsinline poster="urok-ru.jpg" src="urok-ru.mp4" aria-label="Как работать в MedTest"></video><h3>Как работать в MedTest</h3></div><div><video controls preload="none" playsinline poster="urok-ky.jpg" src="urok-ky.mp4" aria-label="MedTest менен иштөө"></video><h3>MedTest менен иштөө</h3></div><div><video controls preload="none" playsinline poster="kamera.jpg" src="kamera.mp4" aria-label="Как включить камеру и микрофон"></video><h3>Как включить камеру и микрофон</h3></div><div><video controls preload="none" playsinline poster="apellyaciya.jpg" src="apellyaciya.mp4" aria-label="Как подать апелляцию"></video><h3>Как подать апелляцию</h3></div></div></div></section>
+
+<style>
+.chk label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#1b3a8a}
+.chk input:checked+span{color:var(--soft)}#left{font-weight:600;margin-top:18px}
+.dev{display:grid;gap:22px;align-content:start}.dev p{max-width:52ch}
+</style>
+<section id="check" class="tint"><div class="in"><h2>Проверьте всё до начала теста</h2><div class="two">
+<div class="chk" id="list">
+<label><input type="checkbox" id="c-login"><span>Логин и пароль от MedTest у меня есть</span></label>
+<label><input type="checkbox" id="c-net"><span>Интернет работает стабильно, я в Кыргызстане</span></label>
+<label><input type="checkbox" id="c-power"><span>Устройство заряжено или подключено к розетке</span></label>
+<label><input type="checkbox" id="c-cam"><span>Камера и микрофон работают, браузеру разрешён доступ к ним и к показу экрана</span></label>
+<label><input type="checkbox" id="c-vpn"><span>VPN отключён, уведомления выключены</span></label>
+<label><input type="checkbox" id="c-remote"><span>AnyDesk, TeamViewer и похожие программы закрыты</span></label>
+<label><input type="checkbox" id="c-id"><span>Паспорт или другой документ лежит рядом</span></label>
+<label><input type="checkbox" id="c-room"><span>В комнате светло, кроме меня никого нет</span></label>
+<p id="left" aria-live="polite"></p></div>
+<div class="dev">
+<div><h3>На чём можно сдавать</h3><p>Компьютер, ноутбук, планшет или телефон на Android. Браузер — Google Chrome. <strong>iPhone, iPad и MacBook не подходят.</strong> За рубежом платформа не работает.</p></div>
+<div><h3>Если сдаёте с телефона на Android</h3><p>Включите авиарежим и подключитесь к Wi-Fi, чтобы вам не позвонили во время теста.</p></div>
+<div><h3>Забыли логин или пароль</h3><p>Логин — обычно ваша электронная почта. Пароль восстанавливают кнопкой на странице входа.</p></div>
+<div><h3>Нет подходящего устройства</h3><p>Сдайте тест в офисе ЦНОК, всё оборудование там есть. Запишитесь за день в WhatsApp: <a href="https://wa.me/996550149931" target="_blank" rel="noopener">0550 149 931</a>.</p></div>
+<div><h3>За технику отвечаете вы</h3><p>При сдаче из дома или с работы проверьте устройство и интернет заранее.</p></div>
+</div></div></div></section>
+
+<style>
+.r li{padding:11px 0 11px 38px;border-bottom:1px solid var(--line);position:relative}
+.r li::before{content:"";position:absolute;left:3px;top:16px;width:18px;height:9px;border:solid var(--link);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.no h3{color:var(--red)}.no li::before,.no li::after{content:"";position:absolute;left:2px;top:22px;width:22px;height:4px;border:0;background:var(--red);transform:rotate(45deg)}.no li::after{transform:rotate(-45deg)}
+.r h3{font-size:24px}
+.stop{border-top:1px solid var(--line)}.stop h2{color:var(--red)}.stop li{padding:9px 0;border-bottom:1px solid var(--line)}.stop p{max-width:48ch}
+.t{margin-top:44px}.t p{max-width:56ch}
+</style>
+<section id="rules"><div class="in"><h2>Правила во время теста</h2>
+<div class="two r"><div><h3>Нужно</h3><ul><li>Быть одному в закрытом помещении</li><li>Сидеть в хорошо освещённом месте</li><li>Держать лицо полностью в кадре до конца теста</li><li>Смотреть на экран</li><li>Отвечать самостоятельно</li><li>В конце нажать кнопку «Завершить»</li></ul></div>
+<div class="no"><h3>Запрещено</h3><ul><li>Искать ответы в книгах, записях, интернете, мессенджерах и у ИИ</li><li>Пользоваться другими устройствами: вторым телефоном, планшетом, смарт-часами</li><li>Принимать подсказки или отдавать тест другому человеку</li><li>Разговаривать, переписываться, отвечать на звонки</li><li>Выходить из помещения или из кадра</li><li>Открывать другие вкладки, окна и программы, выходить из MedTest до конца теста</li><li>Включать AnyDesk, TeamViewer и показывать экран другим</li><li>Копировать, фотографировать и пересылать вопросы</li><li>Отключать камеру, микрофон или показ экрана</li><li>Надевать наушники или гарнитуру</li><li>Закрывать лицо маской, тёмными очками, головным убором</li></ul></div></div>
+<p class="note">Особые условия, например помощь ассистента или переводчика, нужно заранее согласовать с ЦНОК.</p>
+<div class="two" style="margin-top:48px;align-items:center"><img src="narusheniya.jpg" loading="lazy" width="1200" height="1697" style="width:100%;max-width:560px;height:auto;border-radius:8px;display:block" alt="Примеры нарушений с камеры: не видно лица, несколько человек в кадре, использование гаджетов, закрытая камера, шпаргалка">
+<div class="no r"><h3>Так сдавать нельзя</h3><ul><li>Лица не видно: потолок, лоб или тёмный силуэт</li><li>В кадре несколько человек</li><li>В руках телефон или другой гаджет</li><li>Камера закрыта</li><li>Книга или шпаргалка</li></ul><p class="note">Лица на фото закрыты.</p></div></div>
+<div class="t"><h3>Тест записывают</h3><p>Система записывает видео с камеры и звук. Записи проверяют после теста.</p></div>
+</div></section>
+<section class="stop"><div class="in two"><div><h2>За серьёзное нарушение результат могут аннулировать</h2><p>ЦНОК собирает материалы, а решает комиссия вашей профессиональной организации.</p></div>
+<div><h3>Ваши права</h3><ul><li>Посмотреть материалы о нарушении</li><li>Дать письменные объяснения и документы</li><li>Попросить пересмотреть решение в течение 5 рабочих дней после уведомления</li></ul></div></div></section>
+<section id="fail" class="tint"><div class="in"><h2>Пропал интернет или свет? Сразу напишите в ЦНОК</h2><div class="two"><div><h3>Что сделать</h3><p>Обратитесь в техподдержку ЦНОК, как только сможете. При необходимости подайте заявление на повторный тест и опишите, что случилось.</p></div><div><h3>Что будет дальше</h3><p>ЦНОК проверит причину. Если сбой подтвердится, повторный тест назначат бесплатно, а использованную попытку не засчитают.</p></div></div></div></section>
+
+<section id="appeal"><div class="in"><h2>Ошибка в вопросе? Подайте апелляцию сразу</h2><div class="two">
+<div><h3>Как подать</h3><p>Во время теста нажмите «Подать апелляцию» в правом верхнем углу. Отметьте причину, при желании добавьте комментарий, сохраните и подтвердите. Потом переходите к следующему вопросу.</p><br><h3>Что будет дальше</h3><p>Комиссия примет решение, оно появится в личном кабинете. Если в вопросе есть ошибка, ответ засчитают как правильный. Если вы и так ответили верно, дополнительных баллов не будет.</p></div>
+<div class="r"><h3>Принимают</h3><ul><li>Ошибка в самом вопросе или в правильном ответе</li><li>Два одинаковых ответа, устаревшая информация</li><li>Вопрос показан неправильно: нет вариантов ответа, странные символы</li></ul><br><div class="no"><h3>Не принимают</h3><ul><li>Вы просто не согласны с оценкой</li></ul></div></div>
+</div><p class="note">Апелляция касается только вопросов. Просьба пересмотреть аннулирование — отдельное заявление.</p></div></section>
+
+<style>
+.bar{display:flex;gap:3px;margin-bottom:8px}.bar i{height:64px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;font-size:clamp(14px,2vw,21px)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:24px;margin-top:28px}.sc strong{font-size:26px;font-weight:800;display:block;line-height:1.2}.sc p{color:var(--soft)}
+.note{margin-top:28px;max-width:66ch}
+</style>
+<section id="score" class="tint"><div class="in"><h2>От 40 баллов вы аттестованы</h2>
+<div class="bar" aria-hidden="true"><i style="width:40%;background:#e3e5ea;color:#1b1f27">0–39</i><i style="width:20%;background:#6f82b3">40–59</i><i style="width:10%;background:#4c64a3">60</i><i style="width:10%;background:#334f97">70</i><i style="width:20%;background:#1b3a8a">80–100</i></div>
+<div class="sc"><div><strong>0–39</strong><h3>Не пройдено</h3></div><div><strong>40–59</strong><h3>Аттестован</h3></div><div><strong>60–69</strong><h3>Вторая категория</h3><p>стаж от 5 лет</p></div><div><strong>70–79</strong><h3>Первая категория</h3><p>стаж от 7 лет</p></div><div><strong>80 и выше</strong><h3>Высшая категория</h3><p>стаж от 10 лет</p></div></div>
+<div class="two" style="margin-top:36px"><div><h3>Набрали меньше 40</h3><p>Можно пересдать бесплатно, до 2 раз.</p></div><div><h3>Баллов хватает, а стажа нет</h3><p>Категорию не присвоят, но результат теста сохранится.</p></div></div>
+<p class="note">Баллы считает система. Сертификат действует 5 лет.</p>
+<div class="two" style="margin-top:36px"><figure style="margin:0"><img src="kategorii-ru.jpg" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block" alt="Категории: вторая 60–69 баллов, стаж от 5 лет; первая 70–79 баллов, от 7 лет; высшая 80 и выше, от 10 лет"><figcaption style="font-size:15px;margin-top:8px">На русском</figcaption></figure><figure style="margin:0"><img src="kategorii-ky.jpg" loading="lazy" width="1080" height="1080" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block" alt="Категориялар: экинчи 60–69 балл, 5 жыл стаж; биринчи 70–79 балл, 7 жыл; жогорку 80 жана андан жогору, 10 жыл"><figcaption style="font-size:15px;margin-top:8px">Кыргызча</figcaption></figure></div></div></section>
+
+<style>.price{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.price{grid-template-columns:minmax(0,1fr)}}.price strong{display:block;font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.05;white-space:nowrap}</style>
+<section id="pay"><div class="in"><h2>Сколько стоит и как оплатить</h2><div class="two price">
+<div><strong>1975 сом</strong><p>высшее медицинское образование</p></div><div><strong>975 сом</strong><p>среднее медицинское образование</p></div>
+<div class="vs" style="display:block"><video controls preload="none" playsinline poster="oplata.jpg" src="oplata.mp4" aria-label="Как оплатить по QR-коду"></video><h3>Как оплатить по QR-коду</h3></div>
+<div><h3>Как платить</h3><p>В личном кабинете откройте «Оплата за тестирование» и нажмите «Сгенерировать QR-код». Отсканируйте его в MBank, О!Деньги или другом кошельке. Сумма появится сама, останется подтвердить.</p></div>
+<div><h3>Когда платить</h3><p>Накануне основного теста, <b>до 16:00</b>. Без подтверждённой оплаты основной тест не назначат. Пробный уже входит в цену.</p></div>
+<div><h3>Если переплатили или отказались</h3><p>Напишите заявление. После проверки платежа деньги могут вернуть, перенести или зачесть за другого участника.</p></div>
+</div></div></section>
+
+<style>footer{border-top:1px solid var(--line)}footer dt{color:var(--soft);font-size:15px}footer dd{font-size:20px;font-weight:600;margin-bottom:18px;overflow-wrap:anywhere}footer small{display:block;font-size:14px;color:var(--soft);margin-top:28px;max-width:80ch}</style>
+<footer id="contacts"><div class="in"><h2>Остались вопросы?</h2><div class="two">
+<div><h3>О документах, дате и доступе</h3><p>Обратитесь в свою ассоциацию: к секретарю или куратору. Даты тестирования тоже уточняйте там.</p></div>
+<dl><dt>Телефон ЦНОК</dt><dd><a href="tel:+996555155037">+996 555 155 037</a></dd><dt>WhatsApp для записи в офис</dt><dd><a href="https://wa.me/996550149931" target="_blank" rel="noopener">0550 149 931</a></dd><dt>Почта</dt><dd><a href="mailto:iccakgz@gmail.com">iccakgz@gmail.com</a></dd><dt>Адрес</dt><dd>Бишкек, переулок Сумской, 23</dd><dt>Часы работы</dt><dd>9:00–18:00</dd></dl></div>
+<small>Центр независимой оценки компетенций. По объявлению ЦНОК о правилах тестирования и сайту icca.kg, 22 декабря 2026 года.</small></div></footer>
+
+<script>
+{
+const boxes=[...document.querySelectorAll('#list input')],left=document.getElementById('left'),K='medtest-check';
+let s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+boxes.forEach(b=>b.checked=!!s[b.id]);
+const show=()=>{const n=boxes.filter(b=>b.checked).length;left.textContent=n===boxes.length?'Всё готово, можно начинать.':'Отмечено '+n+' из '+boxes.length};
+document.getElementById('list').addEventListener('change',()=>{show();try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.id,b.checked]))))}catch(e){}});
+show();
+const c=document.getElementById('copy');
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://medtest.med.kg');c.textContent='Адрес скопирован'}catch(e){c.textContent='Не вышло, скопируйте вручную'}});
+}
+</script>
+</body>
+</html>
